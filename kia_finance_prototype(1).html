@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a22">
+<title>KIA Finance | دفتر مرکزی</title>
+<style>
+:root{--bg:#0d151c;--panel:#14212b;--panel2:#192a35;--line:#263b48;--text:#edf4f5;--muted:#91a5ad;--gold:#c7a56a;--green:#73b79a;--blue:#8eb9d1;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#253b46 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1440px;margin:auto;padding:22px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;min-height:100vh}
+.sidebar,.main{background:#111e27d9;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.sidebar{padding:20px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#d3b57e,#8c7043);color:#15212a;display:grid;place-items:center;font-weight:900;font-size:17px}
+.brand strong{letter-spacing:1.5px;font-size:15px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.section-label{font-size:10px;color:#718994;letter-spacing:1px;margin:0 0 10px}
+.people{display:grid;gap:8px}.person{display:flex;align-items:center;gap:11px;width:100%;border:1px solid transparent;background:transparent;color:var(--text);padding:11px;border-radius:14px;text-align:right;transition:.2s}
+.person:hover,.person.active{background:var(--panel2);border-color:#35505d}.avatar{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;font-weight:bold;font-size:13px;flex-shrink:0}.alex{background:#263e4d;color:#a8d1e4}.jay{background:#3d3829;color:#e3c88e}.mipel{background:#3a3344;color:#d4b8e7}.you{background:#2c463d;color:#9bd3b4}
+.person b{font-size:12px;display:block}.person small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+.group-btn{width:100%;padding:13px;border:1px solid #816b48;background:#2c281f;color:#e5cc9d;border-radius:14px;text-align:right;display:flex;align-items:center;gap:10px}
+.side-note{margin-top:auto;border-top:1px solid var(--line);padding-top:15px;color:var(--muted);font-size:10px;line-height:1.9}
+.main{display:flex;flex-direction:column;overflow:hidden;min-height:calc(100vh - 44px)}
+.topbar{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:1.4px;margin-bottom:6px}.topbar h1{font-size:20px;margin:0}.topbar p{font-size:11px;color:var(--muted);margin:7px 0 0}
+.status{font-size:10px;color:var(--green);display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px #73b79a88}
+.welcome{padding:26px 26px 14px}.welcome h2{font-size:22px;margin:0 0 8px}.welcome p{font-size:12px;color:var(--muted);line-height:1.9;margin:0}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 26px 18px}.metric{border:1px solid var(--line);background:#15232c;border-radius:15px;padding:13px}.metric span{display:block;color:var(--muted);font-size:10px;margin-bottom:8px}.metric b{font-size:15px}.metric small{display:block;color:#70858e;font-size:9px;margin-top:5px}
+.chat{margin:0 26px 20px;border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;flex:1;min-height:350px;background:#0e1921}
+.chat-head{padding:14px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}.chat-head b{font-size:12px}.chat-head small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.chat-head .right{margin-right:auto;display:flex;gap:7px}
+.pill{border:1px solid var(--line);background:#172630;color:#a9bdc4;border-radius:20px;padding:7px 10px;font-size:10px}
+.messages{padding:18px;display:flex;flex-direction:column;gap:13px;overflow:auto;max-height:430px;min-height:230px}
+.msg{max-width:82%;padding:12px 14px;border-radius:15px;font-size:12px;line-height:1.9;white-space:pre-wrap}.msg.user{align-self:flex-start;background:#263a43;border:1px solid #36515d;border-bottom-left-radius:4px}.msg.bot{align-self:flex-end;background:#192a34;border:1px solid #2a414e;border-bottom-right-radius:4px}.msg .who{font-size:9px;color:var(--gold);display:block;margin-bottom:5px}
+.composer{border-top:1px solid var(--line);padding:13px;display:flex;gap:8px;align-items:flex-end}.composer textarea{resize:none;flex:1;min-height:44px;max-height:110px;border:1px solid var(--line);background:#14232c;color:var(--text);border-radius:13px;padding:12px;outline:none;font-size:12px}.composer textarea:focus{border-color:#6f8d9b}
+.send,.mic{border:0;border-radius:12px;width:44px;height:44px;display:grid;place-items:center}.send{background:var(--gold);color:#17212a;font-weight:bold}.mic{background:#20343e;color:#b9d1d8}.mic.listening{background:#8c4545;color:white;animation:pulse 1s infinite}
+.footer-note{text-align:center;color:#71858e;font-size:9px;padding:0 20px 13px}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #b65c5c22}}
+@media(max-width:850px){.app{grid-template-columns:1fr;padding:10px}.sidebar{order:2}.main{min-height:78vh}.people{grid-template-columns:repeat(2,1fr)}.side-note{display:none}.summary{padding:0 14px 14px}.welcome{padding:20px 16px 12px}.chat{margin:0 12px 14px}.topbar{padding:16px}.topbar h1{font-size:17px}}
+@media(max-width:430px){.summary{grid-template-columns:1fr 1fr}.metric:last-child{grid-column:span 2}.people{grid-template-columns:1fr 1fr}.msg{max-width:94%}.topbar p{max-width:210px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">KIA</div><div><strong>KIA FINANCE</strong><small>PRIVATE OFFICE · FINANCIAL TEAM</small></div></div>
+  <div>
+    <p class="section-label">تیم دفتر مرکزی</p>
+    <div class="people">
+      <button class="person active" data-member="alex"><span class="avatar alex">AL</span><span><b>الکس · ALEX</b><small>حسابدار ارشد</small></span></button>
+      <button class="person" data-member="jay"><span class="avatar jay">JY</span><span><b>جی · JAY</b><small>مدیر امور مالی</small></span></button>
+      <button class="person" data-member="mipel"><span class="avatar mipel">MP</span><span><b>میپیل خانم · MIPEL</b><small>تحلیل‌گر اقتصادی</small></span></button>
+      <button class="person" data-member="you"><span class="avatar you">من</span><span><b>شما · مدیر مجموعه</b><small>صاحب دفتر</small></span></button>
+    </div>
+  </div>
+  <div>
+    <p class="section-label">جلسه گروهی</p>
+    <button class="group-btn" id="groupBtn"><span>◉</span><span><b>گفت‌وگوی هم‌زمان تیم</b><small style="display:block;opacity:.7;margin-top:4px">شما + الکس + جی + میپیل</small></span></button>
+  </div>
+  <div class="side-note">فضای خصوصی مدیریت مالی<br>نسخه نمایشی رابط کاربری<br>اطلاعات این نمونه فقط در همین مرورگر نمایش داده می‌شود.</div>
+</aside>
+<main class="main">
+  <header class="topbar"><div><div class="eyebrow">KIA FINANCE · PRIVATE OFFICE</div><h1 id="pageTitle">دفتر مرکزی شما</h1><p id="pageSub">یک فضای کاری برای مدیریت حساب‌ها و گفت‌وگو با تیم مالی</p></div><div class="status"><i class="dot"></i> محیط نمایشی</div></header>
+  <section class="welcome"><h2 id="welcomeTitle">به دفتر مالی خودت خوش آمدی</h2><p id="welcomeText">یکی از اعضای تیم را انتخاب کن و از طریق چت با او صحبت کن. برای جلسه مشترک، گفت‌وگوی گروهی را باز کن.</p></section>
+  <section class="summary">
+    <div class="metric"><span>اعضای تیم</span><b>۳ دستیار هوشمند</b><small>به‌علاوه شما به‌عنوان مدیر</small></div>
+    <div class="metric"><span>زبان گفتگو</span><b>فارسی</b><small>متن و رابط راست‌چین</small></div>
+    <div class="metric"><span>حالت گفتگو</span><b id="modeMetric">خصوصی</b><small>تک‌نفره یا جلسه گروهی</small></div>
+  </section>
+  <section class="chat">
+    <div class="chat-head"><span class="avatar alex" id="chatAvatar">AL</span><div><b id="chatName">الکس · حسابدار ارشد</b><small id="chatDesc">ثبت و بررسی درآمد، هزینه و گزارش‌های حسابداری</small></div><div class="right"><button class="pill" id="voiceInfo">راهنمای صدا</button></div></div>
+    <div class="messages" id="messages">
+      <div class="msg bot"><span class="who">الکس</span>سلام. من الکس هستم. می‌توانی درآمد، هزینه یا سؤال حسابداری‌ات را اینجا بنویسی.</div>
+    </div>
+    <div class="composer"><button class="mic" id="micBtn" title="گفتار فارسی">🎙</button><textarea id="messageInput" rows="1" placeholder="پیامت را بنویس یا روی میکروفون بزن..."></textarea><button class="send" id="sendBtn" title="ارسال">➤</button></div>
+  </section>
+  <div class="footer-note">نمونه اولیه تعاملی · برای پاسخ هوشمند واقعی، اتصال امن به سرور و سرویس هوش مصنوعی لازم است.</div>
+</main>
+</div>
+<script>
+const members={
+ alex:{name:"الکس",title:"حسابدار ارشد",desc:"ثبت و بررسی درآمد، هزینه و گزارش‌های حسابداری",avatar:"AL",cls:"alex",hello:"سلام. من الکس هستم. می‌توانی درآمد، هزینه یا سؤال حسابداری‌ات را اینجا بنویسی."},
+ jay:{name:"جی",title:"مدیر امور مالی",desc:"بودجه‌بندی، جریان نقدی و مدیریت دخل‌وخرج",avatar:"JY",cls:"jay",hello:"سلام، من جی هستم. می‌توانیم بودجه، جریان نقدی و برنامه مالی‌ات را با هم بررسی کنیم."},
+ mipel:{name:"میپیل خانم",title:"تحلیل‌گر اقتصادی مستقل",desc:"توضیح ساده بازارها، اقتصاد و ریسک دارایی‌ها",avatar:"MP",cls:"mipel",hello:"سلام، من میپیل خانم هستم. بازارها و مفاهیم اقتصادی را ساده، آرام و بی‌طرفانه بررسی می‌کنیم؛ بدون وعده سود یا پیش‌بینی قطعی."},
+ you:{name:"شما",title:"مدیر مجموعه",desc:"صاحب دفتر و تصمیم‌گیرنده نهایی",avatar:"من",cls:"you",hello:"این فضای کاری شماست. از اینجا می‌توانی با هر عضو تیم یا همه آن‌ها گفت‌وگو کنی."},
+ group:{name:"جلسه مشترک تیم",title:"شما + الکس + جی + میپیل",desc:"گفت‌وگوی گروهی با حضور هر سه دستیار",avatar:"KIA",cls:"you",hello:"جلسه مشترک شروع شد. هر سه دستیار در این اتاق حضور دارند. پیام خود را مطرح کن تا پاسخ‌های نمایشی هر نقش را ببینی."}
+};
+let current="alex";const messages=document.getElementById("messages");
+function addMessage(text,who="user",label="شما"){const d=document.createElement("div");d.className="msg "+who;if(who==="bot"){const s=document.createElement("span");s.className="who";s.textContent=label;d.appendChild(s)}d.appendChild(document.createTextNode(text));messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
+function setMember(id){current=id;const m=members[id];document.querySelectorAll(".person").forEach(b=>b.classList.toggle("active",b.dataset.member===id));document.getElementById("chatAvatar").textContent=m.avatar;document.getElementById("chatAvatar").className="avatar "+m.cls;document.getElementById("chatName").textContent=m.name+" · "+m.title;document.getElementById("chatDesc").textContent=m.desc;document.getElementById("pageTitle").textContent=id==="group"?"اتاق جلسه تیم":"دفتر مرکزی شما";document.getElementById("pageSub").textContent=m.desc;document.getElementById("welcomeTitle").textContent=id==="group"?"جلسه مشترک تیم KIA":"گفت‌وگو با "+m.name;document.getElementById("welcomeText").textContent=id==="group"?"پیامت را بفرست؛ پاسخ‌های هر سه نقش جداگانه نمایش داده می‌شود.":"هر زمان خواستی می‌توانی از نوار کناری عضو دیگری را انتخاب کنی.";document.getElementById("modeMetric").textContent=id==="group"?"جلسه گروهی":"خصوصی";messages.innerHTML="";if(id==="group")addMessage(m.hello,"bot","دستیار جلسه");else addMessage(m.hello,"bot",m.name)}
+document.querySelectorAll(".person").forEach(b=>b.addEventListener("click",()=>setMember(b.dataset.member)));
+document.getElementById("groupBtn").addEventListener("click",()=>setMember("group"));
+function answerFor(id,msg){
+ const t=msg.toLowerCase();
+ if(id==="alex")return "برای ثبت دقیق، لطفاً مبلغ، نوع تراکنش (درآمد یا هزینه)، تاریخ و دسته‌بندی را مشخص کن. این نسخه نمایشی هنوز به دفترکل واقعی متصل نیست و چیزی را ذخیره نمی‌کند.";
+ if(id==="jay")return "برای بررسی جریان مالی، اول درآمدها، هزینه‌های ثابت، هزینه‌های متغیر و موجودی فعلی را جدا می‌کنیم. بعد یک گزارش ساده از بودجه و مانده تهیه می‌کنیم. این نسخه هنوز داده مالی واقعی را ذخیره نمی‌کند.";
+ if(id==="mipel")return "برای تحلیل منصفانه، باید بازه زمانی، واحد پول و میزان ریسک‌پذیری مشخص باشد. می‌توانم طلا، نقره، نفت، ارز و رمزارزها را از نظر نوسان، نقدشوندگی و عوامل اثرگذار مقایسه کنم؛ اما رشد آینده قطعی نیست و این گفتگو توصیه خرید یا فروش نیست.";
+ return "پیامت دریافت شد. برای اینکه پاسخ دقیق‌تری بگیری، موضوع را با جزئیات بیشتری توضیح بده.";
+}
+function send(){const input=document.getElementById("messageInput"),msg=input.value.trim();if(!msg)return;addMessage(msg,"user");input.value="";if(current==="group"){setTimeout(()=>addMessage("برای این موضوع، اول اطلاعات و ارقام دقیق را جمع‌آوری می‌کنیم.","bot","الکس"),250);setTimeout(()=>addMessage("بعد اثر آن را روی بودجه، موجودی و جریان نقدی بررسی می‌کنم.","bot","جی"),650);setTimeout(()=>addMessage("در نهایت شرایط اقتصادی و ریسک‌های مرتبط را ساده و بی‌طرفانه توضیح می‌دهم.","bot","میپیل خانم"),1050)}else{setTimeout(()=>addMessage(answerFor(current,msg),"bot",members[current].name),450)}}
+document.getElementById("sendBtn").addEventListener("click",send);document.getElementById("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+const mic=document.getElementById("micBtn");let recognition=null,listening=false;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){recognition=new SpeechRecognition();recognition.lang="fa-IR";recognition.interimResults=false;recognition.onresult=e=>{document.getElementById("messageInput").value+=(document.getElementById("messageInput").value?" ":"")+e.results[0][0].transcript};recognition.onend=()=>{listening=false;mic.classList.remove("listening")};recognition.onerror=()=>{listening=false;mic.classList.remove("listening");alert("تشخیص گفتار در دسترس نیست. تنظیمات میکروفون مرورگر را بررسی کن.")};mic.addEventListener("click",()=>{if(!listening){try{recognition.start();listening=true;mic.classList.add("listening")}catch(e){}}else recognition.stop()})}
+else{mic.addEventListener("click",()=>alert("مرورگر فعلی از تشخیص گفتار پشتیبانی نمی‌کند. از نسخه به‌روز Chrome یا Edge استفاده کن."))}
+document.getElementById("voiceInfo").addEventListener("click",()=>alert("برای گفتار فارسی، مرورگر باید از Web Speech API پشتیبانی کند و اجازه دسترسی به میکروفون داده شود. پاسخ صوتی و هوش مصنوعی واقعی در مرحله اتصال سرویس‌ها اضافه می‌شود."));
+</script>
+</body></html>
